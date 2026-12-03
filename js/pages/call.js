@@ -28,7 +28,7 @@
       const [who, text] = L[C.li++ % L.length]; C.speaking = who; const cur = $('subCur');
       cur.className = who === 'me' ? 'who-me' : ''; cur.textContent = '';
       for (const ch of text) { if (!C) return; cur.textContent += ch; await sleep(90); }
-      C.speaking = null; await sleep(1300); if (!C) return; $('subPrev').textContent = (who === 'me' ? '我：' : INK.api.prof().him + '：') + text;
+      if (!C) return; C.speaking = null; await sleep(1300); if (!C) return; $('subPrev').textContent = (who === 'me' ? '我：' : INK.api.prof().him + '：') + text;
     }
   }
   function hangup() {
