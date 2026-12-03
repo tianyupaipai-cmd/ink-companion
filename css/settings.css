@@ -1,0 +1,37 @@
+/* —— 设置（st-）：上面你们俩，下面几组行；点一行从底下升起 —— */
+.set { padding-left: 0; padding-right: 0; background: var(--paper); }
+.st-us { box-sizing: border-box; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; width: 100%; margin-top: 8px; padding: 24px 16px 20px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(31,35,41,.04), 0 8px 24px rgba(31,35,41,.05); font: inherit; color: var(--ink); cursor: pointer; transition: transform .35s var(--spring); }
+.st-us:active { transform: scale(.98); }
+.st-us .p { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; font-size: 14px; }
+.st-us .p b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.st-us { isolation: isolate; } .st-us .av { width: 64px; height: 64px; }
+.av.me { background-image: var(--avatar-me); }
+.st-us .d { display: flex; align-items: baseline; gap: 3px; padding-bottom: 26px; }
+.st-us .d b { font-size: 34px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.st-us .d small { font-size: 12px; color: var(--ink-2); }
+.st-g { border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(31,35,41,.04), 0 8px 24px rgba(31,35,41,.05); overflow: hidden; }
+.st-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 14px; border: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; transition: background .2s; }
+.st-row + .st-row { box-shadow: inset 0 1px 0 var(--line); }
+.st-row:active { background: var(--paper); }
+.st-row .ic { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 10px; background: var(--paper); }
+.st-row .ic svg.i { width: 18px; height: 18px; } .st-row .ic img { width: 26px; height: 26px; object-fit: contain; }
+.st-row b { flex: 1; font-size: 15px; font-weight: 500; }
+.st-row em { display: flex; gap: 5px; font-style: normal; font-size: 13px; color: var(--ink-2); }
+.st-row > svg.i { width: 14px; height: 14px; color: var(--ink-2); }
+.st-dot { width: 14px; height: 14px; border-radius: 50%; }
+#stPn { box-sizing: border-box; max-height: 88%; overflow-y: auto; }
+#stPn .cl-f { min-width: 0; } #stPn .cl-f input { box-sizing: border-box; width: 100%; min-width: 0; }
+.st-p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--ink-2); }
+.st-t { margin-bottom: -4px; font-size: 12px; color: var(--ink-2); }
+.st-av { display: grid; grid-template-columns: 1fr 1fr; }
+.st-av button { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 0 4px; border: 0; background: none; font: inherit; font-size: 12px; color: var(--ink-2); cursor: pointer; }
+.st-av .av { width: 72px; height: 72px; }
+.st-sw { display: grid; grid-template-columns: repeat(5, 1fr); }
+.st-sw button { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 0; border: 0; background: none; font: inherit; font-size: 11.5px; color: var(--ink-2); cursor: pointer; }
+.st-sw i { width: 34px; height: 34px; border-radius: 50%; transition: transform .3s var(--spring), box-shadow .2s; }
+.st-sw [aria-pressed="true"] { color: var(--ink); } .st-sw [aria-pressed="true"] i { transform: scale(.86); box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--ink); }
+.st-pet { display: grid; place-items: center; height: 120px; border-radius: 14px; background: var(--paper); } .st-pet img { max-width: 110px; max-height: 90px; object-fit: contain; }
+.st-l { display: flex; flex-direction: column; }
+.st-l > * { display: block; padding: 12px 0; border: 0; background: none; font: inherit; color: var(--ink); text-align: left; text-decoration: none; cursor: pointer; }
+.st-l > * + * { box-shadow: inset 0 1px 0 var(--line); }
+.st-l b { display: block; font-size: 15px; font-weight: 500; } .st-l small { display: block; margin-top: 3px; font-size: 12px; color: var(--ink-2); } .st-l .warn b { color: #d0485f; }

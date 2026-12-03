@@ -1,0 +1,27 @@
+/* —— 世界书（wb-）：一本本书 → 书里的条目 → 改一条 —— */
+.wb { padding-left: 0; padding-right: 0; background: var(--paper); }
+.wb-bk, .wb-en, .wb-add { box-sizing: border-box; }
+.cs-f .wb-kw input { width: auto; min-height: 0; height: 26px; padding: 0 4px; border: 0; border-radius: 0; background: none; }
+.wb-tip { margin: 0 4px; font-size: 12px; line-height: 1.7; color: var(--ink-2); }
+.wb-bk { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(31,35,41,.04), 0 8px 24px rgba(31,35,41,.05); font: inherit; color: var(--ink); text-align: left; cursor: pointer; transition: transform .4s var(--spring), opacity .3s; }
+.wb-bk:active { transform: scale(.98); }
+.wb-bk.off { opacity: .55; }
+.wb-bk .cv { width: 44px; height: 54px; flex: none; border-radius: 6px 10px 10px 6px; display: grid; place-items: center; color: #fff; font-size: 16px; font-weight: 700; background: var(--c); box-shadow: inset 4px 0 0 rgba(0,0,0,.12), 0 4px 10px rgba(31,35,41,.12); }
+.wb-bk .tx { flex: 1; min-width: 0; }
+.wb-bk .tx b { display: block; font-size: 15px; font-weight: 600; }
+.wb-bk .tx small { display: block; margin-top: 3px; font-size: 12px; color: var(--ink-2); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.wb-bk .tx em { display: inline-block; margin-top: 6px; font-style: normal; font-size: 11px; padding: 2px 8px; border-radius: 99px; background: var(--paper); color: var(--ink-2); }
+.wb-en { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 14px 16px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(31,35,41,.04), 0 8px 24px rgba(31,35,41,.05); font: inherit; color: var(--ink); text-align: left; cursor: pointer; transition: transform .4s var(--spring), opacity .3s; }
+.wb-en.off { opacity: .5; }
+.wb-en .hd { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.wb-en .hd .pos { margin-left: auto; font-size: 11px; color: var(--ink-2); }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 99px; background: var(--paper); font-size: 11.5px; color: var(--ink); }
+.chip.const { background: rgba(var(--glow-rgb),.12); color: var(--glow); font-weight: 600; }
+.chip button { border: 0; background: none; padding: 0; margin-left: 2px; font-size: 13px; line-height: 1; color: var(--ink-2); cursor: pointer; }
+.wb-en p { margin: 0; font-size: 13.5px; line-height: 1.7; color: #3a4048; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.wb-en .ft { display: flex; align-items: center; justify-content: space-between; }
+.wb-en .ft small { font-size: 11px; color: var(--ink-2); }
+.wb-add { height: 46px; border: 1.5px dashed #c9ccd1; border-radius: 16px; background: none; font: inherit; font-size: 14px; color: var(--ink-2); cursor: pointer; }
+.wb-kw { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px; min-height: 42px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.wb-kw input { flex: 1; min-width: 80px; height: 26px; border: 0; background: none; outline: 0; font: inherit; font-size: 14px; color: var(--ink); }
+.wb-del { border: 0; background: none; font: inherit; font-size: 13px; color: #d0485f; cursor: pointer; padding: 4px 0; align-self: center; }

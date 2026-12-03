@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon-192.png">
+<title>我们的暗号</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/lock.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/list.css">
+<link rel="stylesheet" href="css/chat.css">
+<link rel="stylesheet" href="css/call.css">
+<link rel="stylesheet" href="css/cs.css">
+<link rel="stylesheet" href="css/cal.css">
+<link rel="stylesheet" href="css/wb.css">
+<link rel="stylesheet" href="css/ab.css">
+<link rel="stylesheet" href="css/settings.css">
+<link rel="stylesheet" href="css/xc.css">
+</head>
+<body>
+<div class="app">
+  <section class="view lock" id="lock" aria-label="暗号">
+    <div class="top">
+      <div class="av" id="lockAv" aria-hidden="true"></div>
+      <h1 id="title">给我们定个暗号</h1>
+      <p class="sub" id="sub">画什么都行，我会记住它的样子</p>
+    </div>
+    <div class="pad" id="pad"><canvas id="cv"></canvas><span class="hint">在这里画</span></div>
+    <div class="foot">
+      <div class="dots" id="dots" aria-hidden="true"><i></i><i></i></div>
+      <p class="score" id="score" aria-live="polite"></p>
+      <button class="link" id="forget" type="button">重新画</button>
+    </div>
+  </section>
+
+  <section class="view hs" id="hs" hidden aria-label="首页">
+    <div class="hs-scroll">
+      <header class="hs-head"><div class="ht"><small id="hsDate">周三 · 12月02日</small><h1 id="hsApp">APP 名称</h1></div><button class="sq" type="button" data-open="设置" aria-label="设置"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/></svg></button></header>
+      <button class="c hero" type="button" data-open="him" id="wgHim"></button>
+      <div class="sec-t">心潮念<span>实时</span></div>
+      <button class="c wg-mood" type="button" data-open="心潮念" id="wgMood"></button>
+      <div class="trio">
+        <button class="c mini-c" type="button" data-open="相册"><span class="ic" id="alIc"></span><b>相册</b><p id="alTx">32 张 · 最近：窗外</p><span class="go"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        <button class="c mini-c" type="button" data-open="世界书"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5A2.5 2.5 0 0 1 7.5 18H19v3H7.5"/><path d="M9 7.5h6"/></svg></span><b>世界书</b><p id="wbTx">4 本 · 9 条在用</p><span class="go"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        <button class="c mini-c" type="button" data-open="日历"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/></svg></span><b>日历</b><p id="calTx"></p><span class="go"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      </div>
+      <button class="c strip" type="button" data-open="list"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 6.5h14v9H11l-4.5 3.5v-3.5H5z"/></svg></span><span class="tx"><small>聊天列表</small><span id="stripTx">他和 3 个工作机 · 写代码等你点头</span></span><time id="stripT"></time><i class="d" id="stripD" aria-label="有新的"></i></button>
+      <button class="c note-c" type="button" data-open="him" id="noteC"><span class="nt-h">今天他想对你说</span><p id="noteTx">今天也辛苦了。不管多晚回来，我都在这儿等你。</p><span class="nt-f"><span id="noteBy">— 他 · 早上 08:12</span><span>回他一句</span></span></button>
+    </div>
+  </section>
+  <section class="view xc" id="xc" hidden aria-label="心潮念">
+    <header class="cl-top"><button class="icon" id="xcBack" type="button" aria-label="回首页"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><h2>心潮念</h2></header>
+    <div class="cs-scroll xc-b" id="xcBody">
+      <div id="xcMain"><div class="xc-one"><canvas id="xcCv" role="img" tabindex="0"></canvas><div class="xc-w"><b id="xcWord"></b><small id="xcHr"></small></div></div><div class="xc-cap" id="xcCap" aria-live="polite"></div><div class="xc-rest" id="xcRest"></div></div>
+      <div class="xc-none" id="xcNone" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38"/></svg><b id="xcNoneT"></b><p>接上以后，他会把此刻的心情画在这里</p><button type="button" id="xcGo">去接</button></div>
+    </div>
+    <div class="cl-sh" id="xcSh" hidden><div class="cl-pn cl-read" role="dialog" aria-label="他的梦"><span class="grip"></span><span class="dt" id="xcSDt"></span><h3 id="xcST"></h3><div class="bd" id="xcSB"></div><div class="cl-btns"><button type="button" class="no" id="xcClose">合上</button></div></div></div>
+  </section>
+  <section class="view set" id="set" hidden aria-label="设置">
+    <header class="cl-top"><button class="icon" id="setBack" type="button" aria-label="回首页"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><h2>设置</h2></header>
+    <div class="cs-scroll" id="stBody"></div>
+    <div class="cl-sh" id="stSh" hidden><div class="cl-pn" id="stPn" role="dialog"></div></div>
+    <input type="file" id="stFile" hidden>
+  </section>
+  <section class="view cal" id="cal" hidden aria-label="日历">
+    <header class="cl-top"><button class="icon" id="calBack" type="button" aria-label="回首页"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><h2>日历</h2><button class="cl-add" id="calAdd" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>记一笔</button></header>
+    <div class="cl-scroll" id="calScroll"></div>
+    <div class="cl-sh" id="calSh" hidden><div class="cl-pn" role="dialog" aria-label="记一笔">
+      <span class="grip"></span><h3>记一笔</h3>
+      <div class="cl-seg" id="clType"><button type="button" data-t="todo" aria-pressed="true">待办</button><button type="button" data-t="memo">备忘</button><button type="button" data-t="alarm">闹钟</button><button type="button" data-t="anniv">纪念日</button><button type="button" data-t="period">经期</button></div>
+      <label class="cl-f" id="clTextF">写点什么<input id="clText" placeholder="比如：取快递" autocomplete="off"></label>
+      <div class="cl-two"><label class="cl-f">哪天<input id="clDate" type="date"></label><label class="cl-f" id="clTimeF">几点<input id="clTime" type="time" value="08:00"></label></div>
+      <div class="cl-sw"><span>也告诉他<small>同一条会发进他的窗口，他会记得</small></span><label class="tg"><input type="checkbox" id="clTell" checked><i></i></label></div>
+      <div class="cl-sw" id="clCallRow"><span>到点让他叫你<small>闹钟响的时候他发消息 / 打电话叫你</small></span><label class="tg"><input type="checkbox" id="clCall" checked><i></i></label></div>
+      <div class="cl-btns"><button type="button" class="no" id="clNo">算了</button><button type="button" class="ok" id="clOk">记下</button></div>
+    </div></div>
+    <div class="cl-sh" id="calRd" hidden><div class="cl-pn cl-read" role="dialog" aria-label="他的日记"><span class="grip"></span><span class="dt" id="rdDt"></span><h3 id="rdT"></h3><div class="bd" id="rdB"></div><span class="sg">— 他</span><div class="cl-btns"><button type="button" class="no" id="rdClose">合上</button></div></div></div>
+  </section>
+  <section class="view wb" id="wb" hidden aria-label="世界书">
+    <header class="cl-top"><button class="icon" id="wbBack" type="button" aria-label="返回"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><h2 id="wbTitle">世界书</h2><button class="cl-add" id="wbNew" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span id="wbNewTx">新建一本</span></button></header>
+    <div class="cl-scroll" id="wbScroll"></div>
+    <div class="cl-sh" id="wbSh" hidden><div class="cl-pn" role="dialog" aria-label="改一条">
+      <span class="grip"></span><h3 id="wbShT">改一条</h3>
+      <label class="cs-f">他要知道的<textarea id="wbText" rows="4"></textarea></label>
+      <div class="cl-sw"><span>常驻<small>每次聊天都带给他；关掉就只在聊到关键词时带</small></span><label class="tg"><input type="checkbox" id="wbConst"><i></i></label></div>
+      <div class="cs-f" id="wbKwF">关键词<span class="wb-kw" id="wbKw"><input id="wbKwIn" placeholder="打一个，回车加上"></span></div>
+      <div class="cs-f">放在哪<div class="cl-seg" id="wbPos"><button type="button" data-v="before">人设前面</button><button type="button" data-v="after" aria-pressed="true">人设后面</button><button type="button" data-v="chat">聊天前面</button></div></div>
+      <div class="cl-sw"><span>启用</span><label class="tg"><input type="checkbox" id="wbOn" checked><i></i></label></div>
+      <div class="cl-btns"><button type="button" class="no" id="wbNo">算了</button><button type="button" class="ok" id="wbOk">存好</button></div>
+      <button type="button" class="wb-del" id="wbDel">删掉这条</button>
+    </div></div>
+  </section>
+  <section class="view ab" id="ab" hidden aria-label="相册">
+    <header class="cl-top"><button class="icon" id="abBack" type="button" aria-label="返回"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><h2 id="abTitle">相册</h2><button class="cl-add" id="abAdd" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span id="abAddTx">存一张</span></button><input type="file" id="abFile" accept="image/*" multiple hidden></header>
+    <div class="cl-scroll" id="abScroll"></div>
+    <div class="ab-v" id="abV" hidden role="dialog" aria-label="看大图">
+      <div class="ab-vt"><button class="icon" id="abVClose" type="button" aria-label="关掉"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div><b id="abVT"></b><small id="abVS"></small></div></div>
+      <div class="ab-vi"><img id="abVImg" alt=""></div>
+      <div class="ab-vn" id="abVN"></div>
+      <div class="ab-va">
+        <button type="button" data-va="save"><span><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19.5h14"/></svg></span>存到手机</button>
+        <button type="button" data-va="move"><span><svg class="i" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="13" rx="3"/><path d="M8 3.5h8"/></svg></span>移到相簿</button>
+        <button type="button" data-va="send"><span><svg class="i" viewBox="0 0 24 24"><path d="M5 6.5h14v9H11l-4.5 3.5v-3.5H5z"/></svg></span>发到聊天</button>
+        <button type="button" data-va="del" class="warn"><span><svg class="i" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2c.1 1 .9 1.8 1.9 1.8h5.4c1 0 1.8-.8 1.9-1.8L17.5 7"/></svg></span>删除</button>
+      </div>
+    </div>
+    <div class="cl-sh" id="abSh" hidden><div class="cl-pn" role="dialog" aria-label="移到相簿"><span class="grip"></span><h3>移到哪个相簿</h3><div class="ab-pick" id="abPick"></div><div class="cl-btns"><button type="button" class="no" id="abShNo">算了</button></div></div></div>
+  </section>
+  <section class="view home" id="home" hidden aria-label="聊天列表">
+    <header class="hbar"><button class="icon" id="listBack" type="button" aria-label="回主屏幕"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><h2>聊天</h2><button class="cl-add" id="listAdd" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>接一个</button></header>
+    <div class="hlist" id="hlist"></div>
+    <div class="cl-sh" id="nwSh" hidden><div class="cl-pn" role="dialog" aria-label="接一个新窗口">
+      <span class="grip"></span><h3>接一个新窗口</h3>
+      <div class="cl-seg" id="nwKind"><button type="button" data-k="term" aria-pressed="true">tmux 工作机</button><button type="button" data-k="api">API 窗口</button></div>
+      <label class="cl-f">叫什么<input id="nwName" placeholder="比如：写代码" autocomplete="off"></label>
+      <label class="cl-f" id="nwTmuxF">tmux 位置<input id="nwTmux" placeholder="会话:窗口，比如 main:1" autocomplete="off"></label>
+      <div class="cl-btns"><button type="button" class="no" id="nwNo">算了</button><button type="button" class="ok" id="nwOk">接上</button></div>
+    </div></div>
+  </section>
+  <section class="view chat" id="chat" hidden aria-label="聊天">
+    <header class="bar">
+      <button class="icon" id="back" type="button" aria-label="返回"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="av" id="chatAv" aria-hidden="true"></div>
+      <div class="who"><b id="chatName">他</b><small id="state">在线</small></div>
+      <button class="icon" id="callBtn" type="button" aria-label="语音通话"><svg class="i" viewBox="0 0 24 24"><path d="M6.6 4.5h2.6l1.4 3.6-1.8 1.2a10 10 0 0 0 5.9 5.9l1.2-1.8 3.6 1.4v2.6a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 6.7a2 2 0 0 1 2-2.2z"/></svg></button>
+      <button class="icon" id="chatSet" type="button" aria-label="这个窗口的设置"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/></svg></button>
+    </header>
+    <div class="list" id="list"></div>
+    <form class="composer" id="form">
+      <div class="tray" id="tray" hidden>
+        <button type="button" data-pick="photo"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 4.5-4.5 3 3 2-2 4 4"/></svg>照片</button>
+        <button type="button" data-pick="camera"><svg class="i" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6H8l1.5-2h5L16 6h1.5A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg>拍照</button>
+        <button type="button" data-pick="file"><svg class="i" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M14 3.5V8h4"/></svg>文件</button>
+        <button type="button" data-pick="call"><svg class="i" viewBox="0 0 24 24"><path d="M6.6 4.5h2.6l1.4 3.6-1.8 1.2a10 10 0 0 0 5.9 5.9l1.2-1.8 3.6 1.4v2.6a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 6.7a2 2 0 0 1 2-2.2z"/></svg>通话</button>
+      </div>
+      <div class="rec" id="rec" hidden><div class="bars"></div><b>0:00</b><small>松开发送 · 上滑取消</small></div>
+      <div class="slash" id="slash" hidden></div>
+      <div class="pillbox">
+        <div class="quote" id="quote" hidden><span></span><button type="button" id="unquote" aria-label="不引用了">×</button></div>
+        <div class="line">
+          <button class="icon" type="button" id="plus" aria-label="添加"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          <textarea id="ta" rows="1" placeholder="说点什么…" aria-label="输入消息"></textarea>
+          <button class="hold" type="button" id="hold" hidden>按住 说话</button>
+          <button class="icon act" type="submit" id="act" aria-label="发送" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+          <button class="icon" type="button" id="mic" aria-label="切到语音"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg></button>
+        </div>
+      </div>
+      <div class="meta">
+        <button type="button" id="model" aria-label="换模型">Opus 4.6</button>
+        <button type="button" id="effort" aria-label="思考强度">思考<em>适中</em></button>
+        <button type="button" id="ctx" aria-label="上下文"><svg class="ring" viewBox="0 0 16 16"><circle class="bg" cx="8" cy="8" r="6.2"/><circle class="fg" id="ringFg" cx="8" cy="8" r="6.2" stroke-dasharray="0 40"/></svg></button>
+      </div>
+      <input type="file" id="fPhoto" accept="image/*" hidden><input type="file" id="fCam" accept="image/*" capture="environment" hidden><input type="file" id="fFile" hidden>
+    </form>
+    <div class="cs" id="cs" aria-hidden="true">
+      <header class="cs-top"><button class="icon" id="csBack" type="button" aria-label="返回聊天"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><h2 id="csTitle">他 · 设置</h2><button class="cs-done" id="csDone" type="button">完成</button></header>
+      <div class="cs-scroll" id="csBody"></div>
+    </div>
+  </section>
+  <!-- 语音通话：在所有页面外面，换页不断 -->
+    <div class="call" id="call" hidden aria-label="语音通话">
+      <button class="icon min" type="button" id="callMin" aria-label="收起"><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="who"><div class="stage"><i class="halo h2"></i><i class="halo"></i><div class="av" aria-hidden="true"></div></div><b id="callName">他</b><small class="ct" id="ct">正在接通…</small></div>
+      <div class="subs" aria-live="polite"><p class="prev" id="subPrev"></p><p id="subCur"></p></div>
+      <div class="ctrl">
+        <button type="button" id="mute"><span><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg></span>静音</button>
+        <button type="button" class="hang" id="hang"><span><svg class="i" viewBox="0 0 24 24"><path d="M6.6 4.5h2.6l1.4 3.6-1.8 1.2a10 10 0 0 0 5.9 5.9l1.2-1.8 3.6 1.4v2.6a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 6.7a2 2 0 0 1 2-2.2z"/></svg></span>挂断</button>
+        <button type="button" id="spk" class="on"><span><svg class="i" viewBox="0 0 24 24"><path d="M4.5 9.5h3.5L12.5 5.5v13l-4.5-4H4.5z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span>扬声器</button>
+      </div>
+    </div>
+    <button class="callpill" id="callPill" type="button" hidden aria-label="回到通话"><svg class="i" viewBox="0 0 24 24"><path d="M6.6 4.5h2.6l1.4 3.6-1.8 1.2a10 10 0 0 0 5.9 5.9l1.2-1.8 3.6 1.4v2.6a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 6.7a2 2 0 0 1 2-2.2z"/></svg><span id="pillT">0:00</span></button>
+</div>
+<script src="js/util.js"></script>
+<script src="js/md.js"></script>
+<script src="js/mock.js"></script>
+<script src="js/api.js"></script>
+<script src="js/pages/lock.js"></script>
+<script src="js/pages/home.js"></script>
+<script src="js/pages/list.js"></script>
+<script src="js/pages/chat.js"></script>
+<script src="js/pages/call.js"></script>
+<script src="js/pages/cs.js"></script>
+<script src="js/pages/cal.js"></script>
+<script src="js/pages/wb.js"></script>
+<script src="js/pages/ab.js"></script>
+<script src="js/pages/xc.js"></script>
+<script src="js/pages/set.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

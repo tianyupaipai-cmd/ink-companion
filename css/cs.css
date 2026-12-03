@@ -1,0 +1,34 @@
+/* —— 每个窗口自己的设置（cs-）：从右边滑进来 —— */
+.cs { position: absolute; inset: 0; z-index: 12; display: flex; flex-direction: column; background: var(--paper); transform: translateX(100%); transition: transform .5s var(--spring); visibility: hidden; }
+.cs.on { transform: none; visibility: visible; }
+.cs-top { flex: none; display: flex; align-items: center; gap: 6px; padding: calc(12px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 6px max(6px, env(safe-area-inset-left, 0px)); }
+.cs-top h2 { flex: 1; margin: 0; font-size: 18px; font-weight: 700; }
+.cs-done { height: 34px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--slate); color: #fff; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.cs-scroll { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 6px max(16px, env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.cs-scroll > * { flex-shrink: 0; }
+.cs-h { display: flex; align-items: center; gap: 8px; padding: 8px 4px 0; font-size: 13px; font-weight: 700; }
+.cs-h::before { content: ""; width: 4px; height: 13px; border-radius: 2px; background: var(--glow); }
+.cs-h small { margin-left: auto; font-weight: 400; font-size: 11px; color: var(--ink-2); }
+.cs-c { display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(31,35,41,.04), 0 8px 24px rgba(31,35,41,.05); }
+.cs-f { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-2); }
+.cs-f input, .cs-f textarea, .cs-f select { width: 100%; box-sizing: border-box; min-height: 42px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); font: inherit; font-size: 14px; color: var(--ink); outline: 0; }
+.cs-f textarea { min-height: 96px; resize: vertical; line-height: 1.6; }
+.cs-f input:focus, .cs-f textarea:focus { border-color: var(--glow); background: #fff; }
+.cs-key { position: relative; } .cs-key input { padding-right: 44px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+.cs-key button { position: absolute; right: 4px; bottom: 4px; width: 34px; height: 34px; border: 0; border-radius: 9px; background: none; color: var(--ink-2); cursor: pointer; }
+.cs-key button svg.i { width: 18px; height: 18px; }
+.cs-note { margin: -6px 0 0; font-size: 11px; color: var(--ink-2); line-height: 1.6; }
+.cs-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
+.cs-row small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--ink-2); }
+.cs-rg { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.cs-rg .rt { display: flex; justify-content: space-between; } .cs-rg .rt b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.cs-rg input[type=range] { width: 100%; accent-color: var(--slate); }
+.cs-test { display: flex; align-items: center; gap: 10px; }
+.cs-test button { height: 38px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--paper); font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.cs-steps { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+.cs-steps span { display: flex; align-items: center; gap: 8px; color: var(--ink-2); }
+.cs-steps span::before { content: ""; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #c9ccd1; flex: none; }
+.cs-steps span.run::before { box-shadow: inset 0 0 0 2px var(--glow); animation: breathe 1s ease-in-out infinite; }
+.cs-steps span.ok { color: var(--ink); } .cs-steps span.ok::before { background: #4caf7d; box-shadow: none; }
+.cs-danger { height: 46px; border: 0; border-radius: 14px; background: #fff; color: #d0485f; font: inherit; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(31,35,41,.04), 0 8px 24px rgba(31,35,41,.05); cursor: pointer; }
+.cs-steps span.no { color: #d0485f; } .cs-steps span.no::before { background: #d0485f; box-shadow: none; }

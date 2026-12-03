@@ -1,0 +1,33 @@
+/* —— 聊天列表：上面一张「他」（伴侣，只有一个），下面是工作机 —— */
+.home { padding-left: 0; padding-right: 0; background: var(--paper); }
+.chat { background: var(--paper); }
+
+.hbar { flex: none; display: flex; align-items: center; gap: 6px; padding: calc(16px + env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) 6px max(8px, env(safe-area-inset-left, 0px)); }
+.hbar h2 { flex: 1; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: .02em; }
+.hbar h2::after { content: ""; display: block; width: 20px; height: 3px; margin-top: 8px; border-radius: 2px; background: var(--glow); }
+.hlist { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.mate { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; padding: 16px 14px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(31,35,41,.04), 0 8px 24px rgba(31,35,41,.05); font: inherit; color: inherit; text-align: left; cursor: pointer; transition: transform .4s var(--spring); }
+.mate:active, .win:active, .ents button:active { transform: scale(.97); }
+.mate .av { width: 48px; height: 48px; }
+.mate .tx { flex: 1; min-width: 0; }
+.mate b { font-size: 17px; font-weight: 500; letter-spacing: .14em; }
+.mate .mood { display: block; margin-top: 3px; font-size: 12px; color: var(--glow); letter-spacing: .06em; }
+.mate p, .win p { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mate time, .win time { align-self: flex-start; flex: none; font-size: 11px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.mate .dot { position: absolute; right: 18px; bottom: 20px; width: 8px; height: 8px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 10px var(--glow); animation: breathe 2.4s ease-in-out infinite; }
+.ls-h { display: flex; align-items: center; gap: 8px; margin: 16px 4px 0; font-size: 13px; font-weight: 600; color: var(--ink); letter-spacing: .04em; }
+.ls-h::before { content: ""; width: 4px; height: 14px; border-radius: 2px; background: var(--glow); }
+.win { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(31,35,41,.04), 0 8px 24px rgba(31,35,41,.05); font: inherit; color: inherit; text-align: left; cursor: pointer; transition: transform .4s var(--spring), background .2s; }
+.win:hover { background: #fff; }
+.win .tx { flex: 1; min-width: 0; }
+.win .hd { display: flex; align-items: center; gap: 8px; }
+.win b { font-size: 15px; font-weight: 500; letter-spacing: .06em; }
+.win small { display: block; margin-top: 1px; font-size: 11px; color: var(--ink-2); letter-spacing: .02em; }
+.win p { margin-top: 4px; font-size: 12.5px; }
+.tag { flex: none; font-size: 10.5px; padding: 2px 8px; border-radius: 99px; background: var(--paper-2); color: var(--ink-2); letter-spacing: .04em; }
+.tag.ask { background: rgba(var(--glow-rgb),.12); color: var(--glow); }
+.tag.run { background: none; padding: 0; background-image: linear-gradient(90deg, var(--ink-2) 30%, var(--glow) 50%, var(--ink-2) 70%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shim 1.3s linear infinite; }
+.av.glyph { display: grid; place-items: center; background: var(--paper-2); box-shadow: none; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; color: var(--ink); border-radius: 13px; }
+.av.glyph::after { display: none; }
+.row > .av.glyph { border-radius: 10px; font-size: 11px; }
+.bar .av.glyph { border-radius: 11px; font-size: 12px; }

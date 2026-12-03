@@ -1,0 +1,19 @@
+/* 极简：一张纸、一支墨、一点光。只做浅色一版，颜色全在这里 */
+:root {
+  --paper: #f2f2f0;      /* 底：浅灰 */
+  --paper-2: #e8e9ea;    /* 稍深的一层 */
+  --ink: #1f2329;        /* 字 */
+  --slate: #2b3440;      /* 深石板：按钮、我的气泡 */
+  --ink-2: #8a9099;      /* 次要字 */
+  --glow: #e8622c;       /* 唯一的点缀色：橙 */
+  --glow-rgb: 232,98,44; /* 同一个橙，拆成数字给半透明用，换色要一起换 */
+  --glass: rgba(255,255,255,.84);
+  --line: rgba(31,35,41,.08);
+  --r: 16px;             /* 统一圆角 */
+  --font: -apple-system, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;   /* 用手机自己的字 */
+  --spring: cubic-bezier(.34,1.56,.64,1);
+  --avatar: url("../assets/avatar.jpg");   /* 头像：换成自己的图就行 */
+  --avatar-me: url("../assets/avatar.jpg");/* 我的头像 */
+  --fs: 15px;            /* 聊天字号 */
+  color-scheme: light;
+}

@@ -1,0 +1,30 @@
+/* 语音通话：盖在整页上，他说话时头像外面的光圈跟着声音动 */
+.call { position: absolute; inset: 0; z-index: 15; display: flex; flex-direction: column; align-items: center; padding: calc(16px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(34px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: radial-gradient(120% 70% at 50% 30%, #fbfaf8, var(--paper) 60%, var(--paper-2)); animation: callIn .55s var(--spring) both; }
+.call[hidden] { display: none; }
+@keyframes callIn { from { opacity: 0; transform: translateY(30px) scale(.98); } }
+.call .min { align-self: flex-start; }
+.call .who { margin-top: 10vh; position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.call .stage { position: relative; width: 132px; height: 132px; display: grid; place-items: center; }
+.call .stage .av { width: 112px; height: 112px; }
+.call .halo { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(var(--glow-rgb),.45); transform: scale(var(--s, 1)); opacity: var(--o, .4); transition: transform .12s, opacity .12s; }
+.call .halo.h2 { border-color: rgba(var(--glow-rgb),.22); }
+.call b { font-size: 20px; font-weight: 500; letter-spacing: .2em; margin-top: 18px; }
+.call .ct { font-size: 12.5px; color: var(--ink-2); letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+.subs { margin-top: auto; width: 100%; min-height: 96px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; text-align: center; }
+.subs p { margin: 0; font-size: 15px; line-height: 1.7; letter-spacing: .04em; }
+.subs .prev { font-size: 13px; color: var(--ink-2); opacity: .7; }
+.subs .who-me { color: var(--ink-2); }
+.ctrl { display: flex; gap: 34px; margin-top: 30px; }
+.ctrl button { display: flex; flex-direction: column; align-items: center; gap: 8px; border: 0; background: none; font: inherit; font-size: 11.5px; color: var(--ink-2); letter-spacing: .1em; cursor: pointer; }
+.ctrl span { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--ink); box-shadow: 0 6px 18px rgba(36,35,43,.08); transition: transform .35s var(--spring), background .2s, color .2s; }
+.ctrl button:active span { transform: scale(.88); }
+.ctrl button.on span { background: var(--ink); color: var(--paper); }
+.ctrl .hang span { background: #d0607a; color: #fff; }
+.ctrl .hang svg.i { transform: rotate(135deg); }
+.callpill { position: absolute; top: calc(96px + env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); z-index: 14; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--paper); cursor: grab; touch-action: none; box-shadow: 0 10px 24px rgba(36,35,43,.28); animation: pop .45s var(--spring) both; transition: left .45s var(--spring), right .45s var(--spring), transform .3s var(--spring); }
+.callpill:active { transform: scale(.92); cursor: grabbing; }
+.callpill.drag { transition: none; }
+.callpill svg.i { width: 22px; height: 22px; }
+.callpill::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid rgba(143,214,168,.75); animation: ringOut 2s ease-out infinite; }
+@keyframes ringOut { 0% { transform: scale(.9); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
+.callpill span { position: absolute; top: calc(100% + 5px); left: 50%; transform: translateX(-50%); padding: 1px 7px; border-radius: 99px; background: rgba(36,35,43,.8); color: var(--paper); font-size: 10.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }

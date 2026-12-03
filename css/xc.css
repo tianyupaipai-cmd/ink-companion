@@ -1,0 +1,26 @@
+/* —— 心潮念（xc-）：纸上一笔，下面几张安静的卡 —— */
+.xc { padding-left: 0; padding-right: 0; background: var(--paper); }
+#xcMain { display: flex; flex-direction: column; }
+.xc-one { position: relative; height: min(360px, 92vw); margin: 0 -6px; }
+.xc-one canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: pointer; outline-offset: -8px; border-radius: 24px; }
+.xc-w { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; pointer-events: none; opacity: 0; transition: opacity .7s; }
+.xc-w b { font-size: 27px; font-weight: 600; letter-spacing: .06em; text-indent: .06em; } .xc-w small { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ready .xc-w, .ready .xc-cap { opacity: 1; }
+.xc-cap { display: flex; align-items: center; justify-content: center; gap: 18px; min-height: 48px; padding: 0 12px; opacity: 0; transition: opacity .7s .15s; }
+.xc-cap p { margin: 0; max-width: 270px; font-size: 14px; line-height: 1.7; text-align: center; color: var(--ink-2); text-wrap: balance; }
+.xc-cap .l { display: flex; align-items: baseline; gap: 6px; } .xc-cap b { font-size: 17px; font-weight: 600; } .xc-cap em { font-style: normal; font-size: 17px; color: var(--glow); font-variant-numeric: tabular-nums; }
+.xc-cap .r { display: flex; align-items: center; gap: 12px; font-size: 12.5px; color: var(--ink-2); } .xc-cap svg { width: 96px; height: 24px; }
+.xc-cap polyline, .xc-day path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.xc-rest { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; }
+.xc-day { position: relative; height: 84px; margin: 0 8px; } .xc-day svg { width: 100%; height: 100%; overflow: visible; }
+.xc-day button { position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border: 0; background: none; cursor: pointer; }
+.xc-day button::after { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--ink); transition: transform .3s var(--spring); }
+.xc-day [aria-pressed="true"]::after { background: var(--glow); box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(var(--glow-rgb),.3); transform: scale(1.15); }
+.xc-tm { display: flex; justify-content: space-between; margin-top: -8px; font-size: 11px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.xc-mk { display: flex; align-items: baseline; gap: 10px; margin: 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; } .xc-mk b { font-size: 15px; font-weight: 600; } .xc-mk time { margin-left: auto; flex: none; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.xc-ax { display: grid; grid-template-columns: 52px 1fr 56px; align-items: center; gap: 12px; font-size: 13.5px; } .xc-ax em { font-style: normal; font-size: 12.5px; color: var(--ink-2); text-align: right; white-space: nowrap; }
+.xc-ax i { position: relative; height: 2px; border-radius: 2px; background: var(--paper-2); } .xc-ax i b { position: absolute; top: -5px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--slate); } .xc-ax i u { position: absolute; top: -4px; width: 2px; height: 10px; margin-left: -1px; border-radius: 2px; background: #c3c7cc; }
+.xc-dr { display: flex; align-items: baseline; gap: 14px; width: 100%; padding: 15px 16px; border: 0; background: none; font: inherit; font-size: 14px; color: var(--ink); text-align: left; cursor: pointer; } .xc-dr + .xc-dr { box-shadow: inset 0 1px 0 var(--line); } .xc-dr time { flex: none; min-width: 36px; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; } .xc-dr:disabled { color: var(--ink-2); cursor: default; }
+#xcSB .rs { color: var(--ink-2); }
+.xc-none { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 70px 20px; text-align: center; } .xc-none svg { width: 150px; } .xc-none circle { fill: none; stroke: #c3c7cc; stroke-width: 1.4; stroke-dasharray: 2 5; stroke-linecap: round; }
+.xc-none b { margin-top: 10px; font-size: 17px; font-weight: 600; } .xc-none p { margin: 0; font-size: 13px; color: var(--ink-2); } .xc-none button { height: 42px; margin-top: 10px; padding: 0 26px; border: 0; border-radius: 12px; background: var(--slate); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
